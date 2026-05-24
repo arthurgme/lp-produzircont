@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Método Diretor — Aprenda a produzir conteúdo intencional e cobre até 3x mais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<template id="__bundler_thumbnail" data-bg-color="#0A0A0A">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0A0A0A"/>
+    <g transform="translate(600 400)">
+      <circle r="180" fill="none" stroke="#FF6B35" stroke-width="6" stroke-dasharray="14 10"/>
+      <text x="0" y="20" text-anchor="middle" fill="#FF6B35" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="120" letter-spacing="-4">MD</text>
+      <text x="0" y="120" text-anchor="middle" fill="#F5F5F5" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="500" font-size="28" letter-spacing="8">MÉTODO DIRETOR</text>
+    </g>
+  </svg>
+</template>
+<style>
+  /* ---------- Reset & base ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    background: #0A0A0A;
+    color: #F5F5F5;
+    line-height: 1.7;
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    font-weight: 400;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  img { max-width: 100%; display: block; }
+  button { font-family: inherit; }
+
+  /* ---------- Tokens ---------- */
+  :root {
+    --bg: #0A0A0A;
+    --bg-2: #111111;
+    --bg-card: #161616;
+    --accent: #FF6B35;
+    --accent-hover: #E55A28;
+    --text: #F5F5F5;
+    --text-2: #A0A0A0;
+    --text-muted: #555555;
+    --divider: #222222;
+    --danger: #FF4444;
+    --gold: #FFB800;
+  }
+
+  /* ---------- Layout helpers ---------- */
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .container-wide {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  section {
+    padding: clamp(60px, 10vw, 120px) 0;
+    position: relative;
+  }
+  section + section { border-top: 1px solid var(--divider); }
+
+  h1, h2, h3 { line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 0.6em; text-wrap: balance; }
+  h1 { font-size: clamp(2rem, 6vw, 4rem); font-weight: 700; line-height: 1.1; }
+  h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 700; line-height: 1.2; }
+  h3 { font-size: clamp(1.2rem, 3vw, 1.8rem); font-weight: 700; }
+  p { margin: 0 0 1em; text-wrap: pretty; }
+  p:last-child { margin-bottom: 0; }
+  .small { font-size: 0.875rem; color: var(--text-2); }
+  .accent { color: var(--accent); }
+  .gold { color: var(--gold); }
+  .muted { color: var(--text-2); }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 18px 40px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    text-decoration: none;
+    text-align: center;
+    min-width: 280px;
+    line-height: 1.3;
+  }
+  .cta:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255, 107, 53, 0.3);
+  }
+  .cta:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .cta-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .cta-note {
+    color: var(--text-2);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+  .cta-sm {
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    min-width: 0;
+  }
+
+  @media (max-width: 640px) {
+    .cta {
+      width: 100%;
+      min-width: 0;
+      padding: 16px 24px;
+    }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+      radial-gradient(ellipse at top, rgba(255,107,53,0.06), transparent 60%),
+      linear-gradient(180deg, #0A0A0A 0%, #111111 100%);
+    padding-top: 100px;
+    padding-bottom: 80px;
+    border-top: none;
+  }
+  .hero h1 {
+    max-width: 18ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero .subhead {
+    color: var(--text-2);
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    max-width: 36ch;
+    margin: 0 auto 2.5em;
+  }
+  .scroll-arrow {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    animation: bounce 2s infinite;
+    pointer-events: none;
+  }
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+    40% { transform: translateX(-50%) translateY(-10px); }
+    60% { transform: translateX(-50%) translateY(-5px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-arrow { animation: none; }
+  }
+
+  /* ---------- Section header ---------- */
+  .section-eyebrow {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.2em;
+    display: block;
+  }
+
+  /* ---------- Pain (Seção 2) ---------- */
+  .pain-cards {
+    display: grid;
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .pain-card {
+    background: var(--bg-card);
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pain-num {
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    font-size: clamp(4rem, 10vw, 6rem);
+    font-weight: 700;
+    color: var(--accent);
+    opacity: 0.12;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .pain-card h3 {
+    position: relative;
+    margin-bottom: 1em;
+    padding-right: 80px;
+  }
+  .pain-card p {
+    color: var(--text);
+  }
+  .transition-line {
+    text-align: center;
+    margin: 56px auto 0;
+    max-width: 60ch;
+    padding: 32px 0;
+    border-top: 1px solid var(--divider);
+    border-bottom: 1px solid var(--divider);
+    color: var(--text);
+  }
+  .transition-line strong { color: var(--accent); font-weight: 700; }
+
+  /* ---------- Amplification quote ---------- */
+  .quote-emphasis {
+    font-size: clamp(1.3rem, 3vw, 1.75rem);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.3;
+    text-align: center;
+    margin: 48px 0;
+    padding: 32px 16px;
+    border-left: 3px solid var(--accent);
+    background: linear-gradient(90deg, rgba(255,107,53,0.05), transparent);
+    text-wrap: balance;
+  }
+
+  /* ---------- aka vitao ---------- */
+  .expert {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  @media (min-width: 768px) {
+    .expert { grid-template-columns: 240px 1fr; gap: 56px; }
+  }
+  .expert-photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255,107,53,0.5), transparent 60%),
+      linear-gradient(135deg, #FF6B35 0%, #006030 60%, #0A0A0A 100%);
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--divider);
+  }
+  .expert-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(45deg, transparent 0 11px, rgba(255,255,255,0.03) 11px 12px);
+  }
+  .expert-photo-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .expert-badge {
+    display: inline-block;
+    border: 1px solid var(--divider);
+    background: var(--bg-2);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    color: var(--text-2);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .expert-badge .dot {
+    color: var(--accent);
+    margin: 0 6px;
+  }
+  .expert h2 {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    margin-bottom: 0.4em;
+    text-transform: lowercase;
+  }
+  .expert-impact {
+    font-size: clamp(1.4rem, 3.5vw, 2rem);
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+    margin: 32px auto;
+    padding: 24px 0;
+    border-top: 1px solid var(--divider);
+    border-bottom: 1px solid var(--divider);
+    text-wrap: balance;
+  }
+  .name-highlight {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* ---------- Mechanism (Seção 5) ---------- */
+  .contrast-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 40px 0;
+  }
+  @media (min-width: 640px) {
+    .contrast-cards { grid-template-columns: 1fr 1fr; }
+  }
+  .contrast-card {
+    background: var(--bg-card);
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    padding: 28px 24px;
+  }
+  .contrast-card .label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-2);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .contrast-card.bad .icon { color: var(--danger); }
+  .contrast-card.good .icon { color: var(--accent); }
+  .contrast-card .question {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .reposition-quote {
+    font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+    margin: 40px auto;
+    max-width: 28ch;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  /* ---------- For Whom ---------- */
+  .whom-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 40px;
+  }
+  @media (min-width: 768px) {
+    .whom-cards { grid-template-columns: 1fr 1fr; gap: 24px; }
+  }
+  .whom-card {
+    border-radius: 12px;
+    padding: 32px;
+  }
+  .whom-card.yes {
+    background: rgba(255, 107, 53, 0.06);
+    border: 1px solid rgba(255, 107, 53, 0.25);
+  }
+  .whom-card.no {
+    background: rgba(255, 68, 68, 0.04);
+    border: 1px solid rgba(255, 68, 68, 0.2);
+  }
+  .whom-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin: 0 0 20px;
+    padding-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: -0.005em;
+    text-transform: none;
+  }
+  .whom-card.yes h3 { color: var(--text); border-bottom: 1px solid rgba(255, 107, 53, 0.15); }
+  .whom-card.no h3 { color: var(--text); border-bottom: 1px solid rgba(255, 68, 68, 0.15); }
+  .whom-card h3 .icon {
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+  .whom-card.yes h3 .icon { color: var(--accent); }
+  .whom-card.no h3 .icon { color: var(--danger); }
+  .whom-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .whom-list li {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 12px;
+    align-items: start;
+    line-height: 1.55;
+    font-size: 0.98rem;
+    color: var(--text);
+    padding: 12px 0;
+  }
+  .whom-list li + li {
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+  }
+  .whom-card.yes .whom-list li + li { border-top-color: rgba(255, 107, 53, 0.1); }
+  .whom-card.no .whom-list li + li { border-top-color: rgba(255, 68, 68, 0.08); }
+  .whom-list li:first-child { padding-top: 4px; }
+  .whom-list li:last-child { padding-bottom: 4px; }
+  .whom-list .icon {
+    font-weight: 700;
+    line-height: 1.55;
+  }
+  .whom-card.yes .whom-list .icon { color: var(--accent); }
+  .whom-card.no .whom-list .icon { color: var(--danger); }
+  .whom-card.no .whom-list li { color: var(--text-2); }
+
+  /* ---------- Rupture (new section) ---------- */
+  .rupture {
+    background: #111111;
+    text-align: center;
+  }
+  .rupture .eyebrow {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin: 0 0 32px;
+    display: block;
+  }
+  .rupture-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+    margin: 0 auto 40px;
+    max-width: 22ch;
+  }
+  .rupture-lines span {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .rupture-lines .dim { color: var(--text-2); }
+  .rupture-trans {
+    color: var(--text-2);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.65;
+  }
+
+  /* ---------- Modules ---------- */
+  .modules {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .module {
+    background: var(--bg-card);
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .module:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 40px rgba(255, 107, 53, 0.12);
+    transform: translateY(-2px);
+  }
+  .module-num {
+    position: absolute;
+    top: 12px;
+    right: 24px;
+    font-size: clamp(4rem, 10vw, 5.5rem);
+    font-weight: 700;
+    color: var(--accent);
+    opacity: 0.18;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .module-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .module h3 {
+    margin-bottom: 16px;
+    padding-right: 80px;
+    font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+  }
+  .module p { color: var(--text); margin-bottom: 20px; }
+  .module-includes {
+    display: inline-block;
+    background: #1f1f1f;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+  .module-includes strong {
+    color: var(--text);
+    font-weight: 700;
+    margin-right: 4px;
+  }
+
+  /* ---------- Offer ---------- */
+  .offer-box {
+    background: var(--bg-2);
+    border: 1px solid var(--divider);
+    border-radius: 16px;
+    padding: 40px 28px;
+    margin-top: 40px;
+  }
+  @media (min-width: 640px) { .offer-box { padding: 48px 40px; } }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    margin: 24px 0 32px;
+  }
+  .stack-item {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--divider);
+    align-items: start;
+  }
+  .stack-item:last-of-type { border-bottom: none; }
+  .stack-item .check {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+  .stack-name {
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .stack-desc {
+    color: var(--text-2);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .stack-value {
+    color: var(--gold);
+    font-weight: 500;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    text-align: right;
+    padding-top: 2px;
+  }
+  @media (max-width: 540px) {
+    .stack-item { grid-template-columns: 24px 1fr; }
+    .stack-value { grid-column: 2; padding-top: 4px; }
+  }
+
+  .price-block {
+    background: var(--bg-card);
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    padding: 36px 24px;
+    text-align: center;
+    margin: 24px 0 32px;
+  }
+  .price-strike {
+    color: var(--danger);
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    font-size: 1.25rem;
+    font-weight: 500;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .price-strike-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .price-by {
+    font-size: 0.95rem;
+    color: var(--text-2);
+    margin: 14px 0 4px;
+  }
+  .price-final {
+    font-size: clamp(2.75rem, 9vw, 4rem);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  .price-installments {
+    color: var(--text-2);
+    font-size: 0.95rem;
+    margin-top: 12px;
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+  }
+  .faq-item.open { border-color: rgba(255, 107, 53, 0.4); }
+  .faq-q {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    text-align: left;
+    padding: 22px 24px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    line-height: 1.4;
+  }
+  .faq-icon {
+    color: var(--accent);
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+    line-height: 1;
+    width: 20px;
+    text-align: center;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .faq-a-inner {
+    padding: 0 24px 24px;
+    color: var(--text-2);
+    line-height: 1.65;
+  }
+
+  /* ---------- Guarantee ---------- */
+  .guarantee {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-top: 32px;
+  }
+  @media (min-width: 720px) {
+    .guarantee { grid-template-columns: 220px 1fr; gap: 56px; }
+  }
+  .seal {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 2px dashed var(--accent);
+    background: var(--bg-2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    position: relative;
+    text-align: center;
+    padding: 16px;
+  }
+  .seal::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 107, 53, 0.2);
+  }
+  .seal-shield {
+    color: var(--accent);
+    font-size: 1.5rem;
+    margin-bottom: 2px;
+    line-height: 1;
+  }
+  .seal-num {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .seal-unit {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    color: var(--text);
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  .seal-sub {
+    font-size: 0.68rem;
+    color: var(--text-2);
+    margin-top: 6px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .guarantee-cta {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* ---------- Final CTA ---------- */
+  .final {
+    background: #0D0D0D;
+    text-align: center;
+  }
+  .final h2 {
+    max-width: 24ch;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 1em;
+  }
+  .final-paths {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 40px 0;
+    text-align: left;
+  }
+  @media (min-width: 720px) {
+    .final-paths { grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 24px; }
+  }
+  .final-path {
+    background: var(--bg-card);
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    padding: 28px 24px;
+    color: var(--text-2);
+    line-height: 1.6;
+  }
+  .final-path.bright {
+    border-color: rgba(255, 107, 53, 0.35);
+    color: var(--text);
+  }
+  .final-or {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-align: center;
+    align-self: center;
+    padding: 12px 0;
+  }
+  .final-bridge {
+    max-width: 50ch;
+    margin: 0 auto 16px;
+    color: var(--text);
+  }
+  .final-vocab {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+    margin: 8px auto 40px;
+  }
+  .final-meta {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-style: italic;
+    margin-top: 16px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 40px 0 60px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--divider);
+  }
+  footer a {
+    color: var(--text-muted);
+    text-decoration: none;
+    margin: 0 8px;
+  }
+  footer a:hover { color: var(--text-2); }
+
+  /* ---------- Section-specific ---------- */
+  .pain-intro, .amp-body, .mech-body, .expert-body, .offer-intro {
+    color: var(--text);
+  }
+  .pain-intro h2, .amp-body h2 { text-wrap: balance; }
+  .offer-intro p { color: var(--text-2); }
+
+  /* ---------- Centered helpers ---------- */
+  .text-center { text-align: center; }
+  .cta-wrap-center {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+  }
+  @media (max-width: 640px) {
+    .cta-wrap-center { display: block; }
+    .cta-wrap-center .cta { width: 100%; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ============== SEÇÃO 1 — HERO ============== -->
+<section class="hero" id="hero">
+  <div class="container">
+    <h1 class="reveal">Aprenda a produzir conteúdo de forma intencional e cobre até <span class="accent">3x</span> mais do seu cliente</h1>
+    <p class="subhead reveal">Apenas mudando a forma de entregar conteúdo e o seu posicionamento.</p>
+    <div class="cta-block reveal">
+      <a href="#oferta" class="cta">Quero entrar no Método Diretor</a>
+      <span class="cta-note">🔒 Acesso imediato após o pagamento</span>
+    </div>
+  </div>
+  <div class="scroll-arrow" aria-hidden="true">↓</div>
+</section>
+
+<!-- ============== SEÇÃO 2 — DOR ============== -->
+<section id="dor">
+  <div class="container">
+    <div class="pain-intro reveal">
+      <span class="section-eyebrow">o diagnóstico</span>
+      <h2>Se você produz conteúdo, trabalha muito e ainda cobra pouco — não é falta de esforço. São dois problemas que ninguém te contou.</h2>
+    </div>
+
+    <div class="pain-cards">
+      <article class="pain-card reveal">
+        <span class="pain-num" aria-hidden="true">01</span>
+        <h3>Você produz sem intencionalidade</h3>
+        <p>Você abre o app, pensa no que postar, cria algo que ficou bonito, publica. Repete todo mês.</p>
+        <p>O problema não está na execução. Está no ponto de partida.</p>
+        <p>Conteúdo produzido sem intenção gera métricas — alcance, views, seguidores. E métricas não pagam boleto do seu cliente. Não fecham venda. Não lotam agenda. Não trazem patrocínio.</p>
+        <p>Quando o cliente não enxerga resultado real no negócio dele, ele não enxerga valor no seu trabalho. E quando não enxerga valor, não paga mais. Simples assim.</p>
+        <p>A maioria dos cursos de social media ensina criação. Nenhum ensina produção com destino — o processo de definir, antes de gravar qualquer coisa, qual resultado concreto aquele conteúdo precisa gerar para o negócio do cliente.</p>
+        <p>Essa lacuna é o primeiro motivo pelo qual você cobra menos do que deveria.</p>
+      </article>
+
+      <article class="pain-card reveal">
+        <span class="pain-num" aria-hidden="true">02</span>
+        <h3>O seu posicionamento te trai</h3>
+        <p>Você pode ser tecnicamente bom. Entregar no prazo. Ter um feed bonito.</p>
+        <p>E ainda assim o cliente vai te ver como "o cara que faz os posts."</p>
+        <p>Não porque você não vale mais. Porque você nunca se posicionou como alguém que entrega resultado — só como alguém que entrega conteúdo.</p>
+        <p>Executor de post tem preço de executor. Estrategista de resultado tem preço de estrategista. A diferença entre os dois não é o que eles fazem — é como eles se apresentam, o que eles cobram na primeira conversa, e o que eles entregam além do feed.</p>
+        <p>Esse é o segundo motivo pelo qual você renova pelo mesmo preço todo mês com medo de perder o cliente se subir.</p>
+      </article>
+    </div>
+
+    <p class="transition-line reveal">Os dois problemas têm a mesma raiz: ninguém te ensinou um método de produção que <strong>começa no resultado e termina no conteúdo</strong> — não o contrário.<br><br>É isso que o Método Diretor resolve.</p>
+  </div>
+</section>
+
+<!-- ============== SEÇÃO 3 — AMPLIFICAÇÃO ============== -->
+<section id="amplificacao">
+  <div class="container">
+    <div class="amp-body reveal">
+      <span class="section-eyebrow">o custo invisível</span>
+      <h2>Cada mês que passa assim tem um preço. Ele só não aparece na nota fiscal.</h2>
+      <p>Pensa na sua última renovação com um cliente.</p>
+      <p>Você sabia exatamente o que o conteúdo gerou de resultado para ele naquele mês? Conseguiu apresentar em números concretos o que o trabalho impactou no negócio? Ou entrou na reunião torcendo para ele não questionar o preço?</p>
+      <p>Se a resposta foi a terceira, não é culpa sua. É uma lacuna de formação que a maioria dos cursos de social media nunca resolve — porque ficam ensinando criação e esquecem de ensinar direção.</p>
+
+      <blockquote class="quote-emphasis">Post bonito é execução. Conteúdo com destino é direção.</blockquote>
+
+      <p class="text-center"><strong>E é o diretor que cobra mais. Sempre.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SEÇÃO 3B — RUPTURA ============== -->
+<section class="rupture" id="ruptura">
+  <div class="container reveal">
+    <span class="eyebrow">não é mais um curso de social media</span>
+    <div class="rupture-lines">
+      <span>Não vai te ensinar a postar <span class="dim">mais</span>.</span>
+      <span>Não vai te dar <span class="dim">mais</span> uma fórmula de legenda.</span>
+      <span>Não vai prometer viral.</span>
+    </div>
+    <p class="rupture-trans">O Método Diretor existe para uma coisa: te ensinar a produzir conteúdo que gera resultado real para o negócio do seu cliente — e te posicionar como o profissional que prova esse resultado.</p>
+  </div>
+</section>
+
+<!-- ============== SEÇÃO 4 — CREDIBILIDADE ============== -->
+<section id="vitao">
+  <div class="container">
+    <div class="expert">
+      <div class="expert-photo-wrap reveal">
+        <div class="expert-photo" role="img" aria-label="Foto de aka vitao"></div>
+        <span class="expert-badge">Diretor de Marketing</span>
+      </div>
+      <div class="expert-body reveal">
+        <span class="section-eyebrow">quem te ensina</span>
+        <h2>aka vitao</h2>
+        <p>Eu não escolhi estar aqui. Fui forjado no campo de batalha.</p>
+        <p>Aprendi na marra o que é produzir com intenção. E o que é controlar narrativa — não deixar o mercado definir quem é o seu cliente. Você define. Você dirige. Ou alguém faz isso por você.</p>
+        <p>Médico com clínica. Artista com plateia. Personalidades que vivem sob holofote. Clientes que não pagam por conteúdo bonito. Pagam por resultado.</p>
+        <p>Nesses ambientes não existe desculpa. Não existe "o algoritmo não ajudou." Não existe "o cliente não entendeu a proposta."</p>
+
+        <p class="expert-impact">Ou você entrega.<br>Ou você tá fora.</p>
+
+        <p>Essa pressão não me deu opção. Me obrigou a dominar como criar com intenção — e como comunicar o valor do que entrego de um jeito que o cliente entende e que justifica qualquer preço.</p>
+        <p>Agora estou documentando isso. Para que você não precise aprender na marra do mesmo jeito que eu aprendi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SEÇÃO 5 — MECANISMO ============== -->
+<section id="mecanismo">
+  <div class="container">
+    <div class="mech-body reveal">
+      <span class="section-eyebrow">o mecanismo</span>
+      <h2>A virada não é no conteúdo. É em como você começa a criar.</h2>
+      <p>A maioria dos social medias abre o aplicativo pensando no que vai postar.</p>
+      <p>O Diretor abre o aplicativo sabendo o que precisa gerar.</p>
+
+      <div class="contrast-cards">
+        <div class="contrast-card bad reveal">
+          <div class="label"><span class="icon">✗</span> Sem método</div>
+          <div class="question">"O que vou postar?"</div>
+        </div>
+        <div class="contrast-card good reveal">
+          <div class="label"><span class="icon">✓</span> Com método</div>
+          <div class="question">"O que precisa gerar?"</div>
+        </div>
+      </div>
+
+      <p>Essa diferença de ponto de partida muda tudo. Não só o conteúdo que você cria — mas o que você consegue provar para o cliente. E o que você consegue cobrar por isso.</p>
+      <p>Quando você produz com intenção, cada Reel, cada carrossel, cada story tem um destino antes de ser gravado. Não estética. <strong>Destino.</strong> O que essa peça precisa gerar para o negócio desse cliente? Mais agendamentos? Mais autoridade local? Mais pessoas chegando até a loja?</p>
+      <p>Você define isso antes. Cria em função disso. E entrega um resultado que o cliente consegue ver e reconhecer no próprio negócio.</p>
+      <p>Quando o cliente reconhece esse resultado — ele para de te ver como o cara que faz os posts. Passa a te ver como quem move o negócio dele.</p>
+
+      <p class="reposition-quote">Esse é o reposicionamento. Não é o que você fala sobre si mesmo. É o que o seu trabalho prova por você.</p>
+
+      <p>O Método Diretor te ensina esse processo do começo ao fim: como definir o resultado antes de criar, como produzir conteúdo que aponta direto para esse resultado, e como apresentar isso ao cliente de um jeito que justifica cobrar mais.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SEÇÃO 6 — PARA QUEM É ============== -->
+<section id="para-quem">
+  <div class="container">
+    <div class="reveal text-center">
+      <span class="section-eyebrow">identificação</span>
+      <h2>Esse método é pra você.</h2>
+    </div>
+
+    <div class="whom-cards">
+      <div class="whom-card yes reveal">
+        <h3><span class="icon" aria-hidden="true">✓</span> É pra você</h3>
+        <ul class="whom-list">
+          <li><span class="icon" aria-hidden="true">✓</span><span>Se você produz conteúdo para clientes — seja um, três ou dez — e ainda sente que trabalha mais do que recebe.</span></li>
+          <li><span class="icon" aria-hidden="true">✓</span><span>Se você entrega, o cliente elogia o feed, mas na hora da renovação você não sabe exatamente o que argumentar além de "tô entregando bem."</span></li>
+          <li><span class="icon" aria-hidden="true">✓</span><span>Se você já tentou subir o preço e ouviu "deixa eu pensar." Ou perdeu o cliente.</span></li>
+          <li><span class="icon" aria-hidden="true">✓</span><span>Se você não tem um processo claro de como criar, o que criar e por que cada peça existe — e improvisa de mês em mês.</span></li>
+          <li><span class="icon" aria-hidden="true">✓</span><span>Se você quer ser visto como estrategista mas ainda é tratado como o cara que faz os posts.</span></li>
+        </ul>
+      </div>
+      <div class="whom-card no reveal">
+        <h3><span class="icon" aria-hidden="true">✗</span> Não é pra você</h3>
+        <ul class="whom-list">
+          <li><span class="icon" aria-hidden="true">✗</span><span>Você quer resultado sem mudar a forma de trabalhar.</span></li>
+          <li><span class="icon" aria-hidden="true">✗</span><span>Você acha que post bonito já é argumento suficiente de preço.</span></li>
+          <li><span class="icon" aria-hidden="true">✗</span><span>Você já cobra o que quer e está satisfeito com o posicionamento que tem.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SEÇÃO 7 — MÓDULOS ============== -->
+<section id="modulos">
+  <div class="container">
+    <div class="reveal text-center">
+      <span class="section-eyebrow">o conteúdo</span>
+      <h2>O que você vai dominar nos 5 módulos</h2>
+    </div>
+
+    <div class="modules">
+      <article class="module reveal">
+        <span class="module-num" aria-hidden="true">01</span>
+        <span class="module-label">Módulo 01</span>
+        <h3>A Mentalidade do Diretor</h3>
+        <p>Você vai entender a diferença exata entre produzir post e dirigir conteúdo — e por que essa distinção é o que separa o social media que cobra pouco do que cobra bem.</p>
+        <div class="module-includes"><strong>Inclui:</strong> Checklist "Antes de Criar" que akavitao usa em todos os seus projetos.</div>
+      </article>
+
+      <article class="module reveal">
+        <span class="module-num" aria-hidden="true">02</span>
+        <span class="module-label">Módulo 02</span>
+        <h3>Descobrindo o Resultado Real do Seu Cliente</h3>
+        <p>Você vai aprender a conduzir a reunião que muda o relacionamento e justifica qualquer preço. Como transformar "quero mais seguidores" em uma meta de negócio mensurável.</p>
+        <div class="module-includes"><strong>Inclui:</strong> Template de briefing estratégico + script completo da reunião de diagnóstico.</div>
+      </article>
+
+      <article class="module reveal">
+        <span class="module-num" aria-hidden="true">03</span>
+        <span class="module-label">Módulo 03</span>
+        <h3>Criando Conteúdo Intencional</h3>
+        <p>Cada formato com propósito. Você vai aprender a definir o que cada Reel, carrossel e story deve gerar no público do cliente — antes de gravar.</p>
+        <div class="module-includes"><strong>Inclui:</strong> Mapa de formatos × objetivos de negócio.</div>
+      </article>
+
+      <article class="module reveal">
+        <span class="module-num" aria-hidden="true">04</span>
+        <span class="module-label">Módulo 04</span>
+        <h3>Provando o Resultado e Cobrando Mais</h3>
+        <p>A conversa com o cliente que justifica qualquer reajuste. Como apresentar resultado em linguagem de negócio e conduzir a negociação sem medo de perder o cliente.</p>
+        <div class="module-includes"><strong>Inclui:</strong> Template de relatório de resultado + 3 scripts de reajuste de preço.</div>
+      </article>
+
+      <article class="module reveal">
+        <span class="module-num" aria-hidden="true">05</span>
+        <span class="module-label">Módulo 05</span>
+        <h3>Posicionando Você Como o Social Media de Resultado</h3>
+        <p>Como usar os resultados dos seus clientes atuais para construir autoridade e atrair clientes melhores. Como montar um portfólio de resultado — não de estética.</p>
+        <div class="module-includes"><strong>Inclui:</strong> Template de portfólio de resultado + roteiro para posts de autoridade.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SEÇÃO 7B — OFERTA ============== -->
+<section id="oferta">
+  <div class="container">
+    <div class="reveal text-center offer-intro">
+      <span class="section-eyebrow">a oferta</span>
+      <h2>Tudo que você recebe ao entrar no Método Diretor</h2>
+      <p>Você entra sabendo produzir conteúdo. Você sai sabendo produzir com intenção — com o processo completo para transformar esse resultado em preço mais alto com qualquer cliente.</p>
+    </div>
+
+    <div class="offer-box reveal">
+      <div class="stack">
+        <div class="stack-item">
+          <span class="check" aria-hidden="true">✓</span>
+          <div>
+            <div class="stack-name">5 Módulos — O Método Completo</div>
+            <div class="stack-desc">Do raciocínio de diretor ao processo de criação intencional, passando pela conversa que muda o preço e pelo posicionamento que atrai clientes melhores.</div>
+          </div>
+          <div class="stack-value">Valor: R$ 497</div>
+        </div>
+
+        <div class="stack-item">
+          <span class="check" aria-hidden="true">✓</span>
+          <div>
+            <div class="stack-name">Template de Briefing Estratégico</div>
+            <div class="stack-desc">O documento para a primeira reunião com qualquer cliente — mapeia objetivo de negócio, público e resultado esperado em 15 minutos.</div>
+          </div>
+          <div class="stack-value">Valor: R$ 97</div>
+        </div>
+
+        <div class="stack-item">
+          <span class="check" aria-hidden="true">✓</span>
+          <div>
+            <div class="stack-name">Script da Reunião de Diagnóstico</div>
+            <div class="stack-desc">O roteiro completo para conduzir a conversa que te posiciona como estrategista desde o primeiro encontro.</div>
+          </div>
+          <div class="stack-value">Valor: R$ 97</div>
+        </div>
+
+        <div class="stack-item">
+          <span class="check" aria-hidden="true">✓</span>
+          <div>
+            <div class="stack-name">Mapa de Formatos × Objetivos de Negócio</div>
+            <div class="stack-desc">Qual formato usar, quando usar e por que — em função do resultado que o cliente precisa, não do que está na moda.</div>
+          </div>
+          <div class="stack-value">Valor: R$ 67</div>
+        </div>
+
+        <div class="stack-item">
+          <span class="check" aria-hidden="true">✓</span>
+          <div>
+            <div class="stack-name">Template de Relatório de Resultado</div>
+            <div class="stack-desc">O modelo que traduz o trabalho do mês em linguagem de negócio — o que enviar ao cliente que justifica qualquer reajuste.</div>
+          </div>
+          <div class="stack-value">Valor: R$ 97</div>
+        </div>
+
+        <div class="stack-item">
+          <span class="check" aria-hidden="true">✓</span>
+          <div>
+            <div class="stack-name">3 Scripts de Reajuste de Preço</div>
+            <div class="stack-desc">Roteiros para as três situações mais comuns: cliente novo, cliente antigo, cliente que questiona. Sem improvisar na hora H.</div>
+          </div>
+          <div class="stack-value">Valor: R$ 97</div>
+        </div>
+
+        <div class="stack-item">
+          <span class="check" aria-hidden="true">✓</span>
+          <div>
+            <div class="stack-name">Roteiro para Posts de Autoridade</div>
+            <div class="stack-desc">Como usar os resultados dos seus clientes para construir posicionamento no seu próprio perfil e atrair clientes melhores.</div>
+          </div>
+          <div class="stack-value">Valor: R$ 67</div>
+        </div>
+      </div>
+
+      <div class="price-block">
+        <span class="price-strike-label">Valor total</span>
+        <span class="price-strike">R$ 1.019</span>
+        <span class="price-by">Por apenas</span>
+        <p class="price-final">R$ 197</p>
+        <div class="price-installments">ou 12x de R$ 18,58 sem juros</div>
+      </div>
+
+      <div class="cta-block">
+        <a href="#oferta" class="cta">Quero entrar no Método Diretor — R$ 197</a>
+        <span class="cta-note">🔒 Acesso imediato após o pagamento • 7 dias de garantia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SEÇÃO 8 — FAQ ============== -->
+<section id="faq">
+  <div class="container">
+    <div class="reveal text-center">
+      <span class="section-eyebrow">objeções</span>
+      <h2>Perguntas que provavelmente estão na sua cabeça</h2>
+    </div>
+
+    <div class="faq reveal">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>"Já tentei cobrar mais e o cliente foi embora."</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">Porque você pediu aumento sem antes ter construído a prova do valor. O Método Diretor te ensina a construir essa prova mês a mês — de forma que quando chega a conversa de reajuste, o cliente já sabe o que perderia se te trocasse.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>"Meus clientes são pequenos negócios, não artistas famosos."</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">Perfeito. A maioria dos clientes de social media são negócios locais, e é exatamente para eles que o método funciona melhor. O raciocínio de resultado de negócio é ainda mais direto com um salão, uma loja ou um restaurante — porque os números aparecem mais rápido.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>"Não tenho tempo para aprender mais um método."</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">O Método Diretor não é sobre criar mais trabalho. É sobre mudar o que você já faz. Você continua produzindo conteúdo — só começa a ter uma conversa diferente antes e depois. Essa conversa diferente é o que justifica o preço maior.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          <span>"E se não funcionar para mim?"</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">Você tem 7 dias para abrir o curso, assistir o primeiro módulo e aplicar na sua próxima reunião com cliente. Se não sentir que mudou alguma coisa, é só pedir o reembolso. Integral. Sem burocracia.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SEÇÃO 9 — GARANTIA ============== -->
+<section id="garantia">
+  <div class="container">
+    <div class="reveal text-center">
+      <span class="section-eyebrow">risco zero</span>
+      <h2>Garantia de 7 dias — sem condições</h2>
+    </div>
+
+    <div class="guarantee">
+      <div class="seal reveal" aria-hidden="true">
+        <span class="seal-shield">🛡</span>
+        <span class="seal-num">7</span>
+        <span class="seal-unit">DIAS</span>
+        <span class="seal-sub">Garantia Incondicional</span>
+      </div>
+      <div class="reveal">
+        <p>Você tem 7 dias para assistir, aplicar e decidir.</p>
+        <p>Se abrir o curso, ver o primeiro módulo, e sentir que não vale o que você pagou, é só mandar uma mensagem. Devolvemos 100% do valor. Sem perguntas, sem processo, sem enrolação.</p>
+        <p>A garantia existe porque akavitao sabe o que o método gera. E porque quem precisa de risco zero para tomar uma decisão que pode mudar quanto cobra todo mês, merece ter esse risco zero.</p>
+      </div>
+    </div>
+
+    <div class="guarantee-cta reveal">
+      <a href="#oferta" class="cta">Quero entrar no Método Diretor — R$ 197</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== SEÇÃO 10 — CTA FINAL ============== -->
+<section class="final" id="final">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-eyebrow">a decisão</span>
+      <h2>A sua próxima reunião de renovação vai ser diferente. A pergunta é: diferente como?</h2>
+    </div>
+
+    <div class="final-paths reveal">
+      <div class="final-path">
+        Você pode entrar nessa reunião do jeito que sempre entrou — torcendo para o cliente não questionar o preço, sem saber exatamente o que o seu trabalho gerou de resultado, esperando que o feed bonito seja argumento suficiente.
+      </div>
+      <div class="final-or">ou</div>
+      <div class="final-path bright">
+        Você pode entrar como o profissional que sabe exatamente o que entregou, em linguagem que o cliente entende, com um relatório que transforma mês de trabalho em prova de valor.
+      </div>
+    </div>
+
+    <p class="final-bridge reveal">A diferença entre esses dois profissionais não é talento. Não é experiência. É o que eles sabem apresentar.</p>
+    <p class="final-vocab reveal">O Método Diretor te dá esse vocabulário.</p>
+
+    <div class="cta-block reveal">
+      <a href="#oferta" class="cta">Quero ser o Diretor do meu cliente</a>
+      <span class="final-meta">Acesso imediato. 5 módulos. 7 dias de garantia incondicional.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer>
+  <div class="container">
+    © 2025 Método Diretor — Todos os direitos reservados<br>
+    <a href="#">Política de Privacidade</a> | <a href="#">Termos de Uso</a>
+  </div>
+</footer>
+
+<script>
+  // ---------- FAQ accordion ----------
+  (function () {
+    const items = document.querySelectorAll('.faq-item');
+    items.forEach(function (item) {
+      const btn = item.querySelector('.faq-q');
+      const ans = item.querySelector('.faq-a');
+      btn.addEventListener('click', function () {
+        const isOpen = item.classList.contains('open');
+        // close others
+        items.forEach(function (other) {
+          if (other !== item && other.classList.contains('open')) {
+            other.classList.remove('open');
+            other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+            other.querySelector('.faq-a').style.maxHeight = '0px';
+          }
+        });
+        if (isOpen) {
+          item.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          ans.style.maxHeight = '0px';
+        } else {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+          ans.style.maxHeight = ans.scrollHeight + 'px';
+        }
+      });
+    });
+    // recompute on resize for open items
+    window.addEventListener('resize', function () {
+      document.querySelectorAll('.faq-item.open .faq-a').forEach(function (a) {
+        a.style.maxHeight = a.scrollHeight + 'px';
+      });
+    });
+  })();
+
+  // ---------- Reveal on scroll ----------
+  (function () {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (e) { e.classList.add('in'); });
+      return;
+    }
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
